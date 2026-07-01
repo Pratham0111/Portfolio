@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prathamesh Kalyankar – QA Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0f2444;
+    --blue: #1a56db;
+    --blue-light: #e8f0fe;
+    --teal: #0e9f8e;
+    --teal-light: #d1faf4;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --text: #0f172a;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-size: 16px; font-weight: 700; color: var(--navy); letter-spacing: -0.3px; }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--gray-600); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3567 60%, #1e4080 100%);
+    color: white;
+    padding: 90px 80px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(59,130,246,0.12);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(6,182,212,0.10);
+  }
+  .hero-inner { max-width: 860px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(59,130,246,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: #93c5fd;
+    font-size: 12px; font-weight: 600;
+    padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 20px; letter-spacing: 0.5px;
+  }
+  .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 6px; }
+  .hero h1 span { color: #60a5fa; }
+  .hero-role { font-size: 18px; font-weight: 500; color: #93c5fd; margin-bottom: 20px; }
+  .hero-desc { font-size: 15px; color: #cbd5e1; max-width: 600px; line-height: 1.75; margin-bottom: 32px; }
+  .hero-stats { display: flex; gap: 40px; margin-bottom: 36px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 32px; font-weight: 800; color: #60a5fa; line-height: 1; }
+  .stat-label { font-size: 11px; color: #94a3b8; font-weight: 500; margin-top: 4px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: white;
+    padding: 11px 24px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 11px 24px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+  .hero-contact { margin-top: 28px; display: flex; gap: 20px; flex-wrap: wrap; }
+  .contact-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #94a3b8; }
+  .contact-item svg { opacity: 0.7; }
+
+  /* SECTIONS */
+  section { padding: 72px 80px; }
+  section:nth-child(even) { background: var(--gray-50); }
+  .section-label { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .section-title { font-size: 30px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; margin-bottom: 8px; }
+  .section-sub { font-size: 15px; color: var(--gray-600); margin-bottom: 44px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 20px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,219,0.08); }
+  .skill-card-icon { font-size: 22px; margin-bottom: 10px; }
+  .skill-card-title { font-size: 12px; font-weight: 700; color: var(--gray-400); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 10px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; font-weight: 500;
+    padding: 3px 10px; border-radius: 20px;
+    background: var(--gray-100); color: var(--gray-600);
+    border: 1px solid var(--gray-200);
+  }
+  .tag.blue { background: var(--blue-light); color: #1e40af; border-color: #bfdbfe; }
+  .tag.teal { background: var(--teal-light); color: #065f46; border-color: #a7f3d0; }
+  .tag.purple { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+  .tag.amber { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+  .tag.red { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; }
+  .exp-timeline::before { content: ''; position: absolute; left: 16px; top: 8px; bottom: 8px; width: 2px; background: var(--gray-200); }
+  .exp-item { display: flex; gap: 28px; margin-bottom: 40px; position: relative; }
+  .exp-dot {
+    width: 34px; height: 34px; min-width: 34px;
+    border-radius: 50%; background: var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .exp-dot svg { color: white; }
+  .exp-content {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 24px 28px;
+    flex: 1; transition: border-color 0.2s;
+  }
+  .exp-content:hover { border-color: var(--blue); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; flex-wrap: wrap; gap: 8px; }
+  .exp-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .exp-date {
+    font-size: 12px; font-weight: 600; color: var(--blue);
+    background: var(--blue-light); padding: 3px 12px; border-radius: 20px;
+  }
+  .exp-company { font-size: 14px; color: var(--gray-600); font-weight: 500; margin-bottom: 16px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 13.5px; color: var(--gray-600); line-height: 1.65;
+    padding: 4px 0 4px 18px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: ''; position: absolute; left: 4px; top: 13px;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent2);
+  }
+  .exp-metrics { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .metric-pill {
+    font-size: 12px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+    background: linear-gradient(90deg, var(--blue-light), #e0f2fe);
+    color: #1e40af;
+  }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { border-color: var(--blue); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(26,86,219,0.1); }
+  .project-card.featured { border: 1.5px solid var(--blue); }
+  .project-top { padding: 20px 22px 0; display: flex; justify-content: space-between; align-items: flex-start; }
+  .project-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .project-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .badge-ai { background: #f3e8ff; color: #6b21a8; }
+  .badge-auto { background: var(--blue-light); color: #1e40af; }
+  .badge-api { background: var(--teal-light); color: #065f46; }
+  .badge-fw { background: #fffbeb; color: #92400e; }
+  .project-body { padding: 16px 22px 20px; }
+  .project-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .project-desc { font-size: 13px; color: var(--gray-600); line-height: 1.65; margin-bottom: 14px; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* AI HIGHLIGHT */
+  .ai-highlight {
+    background: linear-gradient(135deg, #0f2444 0%, #1a3567 100%);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    color: white;
+    margin-top: 20px;
+    position: relative; overflow: hidden;
+  }
+  .ai-highlight::before {
+    content: '🤖';
+    position: absolute; right: 30px; top: 24px;
+    font-size: 64px; opacity: 0.15;
+  }
+  .ai-highlight h3 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+  .ai-highlight p { font-size: 14px; color: #cbd5e1; line-height: 1.75; max-width: 680px; }
+  .ai-highlight-tags { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .ai-tag { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: rgba(59,130,246,0.25); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+
+  /* EDUCATION */
+  .edu-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 28px 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--blue); }
+  .edu-icon {
+    width: 52px; height: 52px; min-width: 52px;
+    background: var(--blue-light); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .edu-title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .edu-sub { font-size: 14px; color: var(--gray-600); margin-bottom: 4px; }
+  .edu-date { font-size: 12px; font-weight: 600; color: var(--blue); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .contact-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 22px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .contact-card-icon { font-size: 28px; margin-bottom: 10px; }
+  .contact-card-label { font-size: 11px; font-weight: 700; color: var(--gray-400); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+  .contact-card-val { font-size: 13px; font-weight: 600; color: var(--navy); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: #94a3b8;
+    text-align: center; padding: 28px;
+    font-size: 13px;
+  }
+  footer span { color: #60a5fa; font-weight: 600; }
+
+  /* CODE FONT */
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 20px; }
+    .nav-links { gap: 14px; }
+    .hero { padding: 50px 24px 50px; }
+    .hero h1 { font-size: 34px; }
+    section { padding: 50px 24px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Prathamesh Kalyankar</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="5"/></svg>
+      Available for new opportunities
+    </div>
+    <h1>Prathamesh<br/><span>Kalyankar</span></h1>
+    <div class="hero-role">QA Automation Engineer &nbsp;·&nbsp; SDET &nbsp;·&nbsp; AI-Powered Testing</div>
+    <div class="hero-desc">
+      Building robust test automation frameworks that ship quality software faster. 2.5+ years turning manual testing bottlenecks into scalable, CI-integrated automation pipelines — with Python, Selenium, Playwright, and a growing AI testing toolkit.
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Test Cases Automated</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">Automation Coverage</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">35%</div>
+        <div class="stat-label">Defects Reduced</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Flaky Test Improvement</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:prathameshkalyankar07@gmail.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Hire Me
+      </a>
+      <a href="https://linkedin.com/in/prathamesh-kalyankar" target="_blank" class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <div class="hero-contact">
+      <div class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.07-1.07a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +91-9604341968
+      </div>
+      <div class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Pune, Maharashtra, India
+      </div>
+      <div class="contact-item">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        prathameshkalyankar07@gmail.com
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I bring</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="section-sub">A full-stack QA toolkit — from test design to pipeline integration and AI-assisted testing.</div>
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🐍</div>
+      <div class="skill-card-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag blue">Python</span>
+        <span class="tag blue">Java</span>
+        <span class="tag blue">JavaScript</span>
+        <span class="tag blue">TypeScript</span>
+        <span class="tag blue">Shell Script</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">Test Automation</div>
+      <div class="skill-tags">
+        <span class="tag teal">Selenium WebDriver</span>
+        <span class="tag teal">Playwright</span>
+        <span class="tag teal">pytest</span>
+        <span class="tag teal">TestNG</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🔌</div>
+      <div class="skill-card-title">API Testing</div>
+      <div class="skill-tags">
+        <span class="tag purple">REST Assured</span>
+        <span class="tag purple">Postman</span>
+        <span class="tag purple">Swagger</span>
+        <span class="tag purple">JSON Validation</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🏗️</div>
+      <div class="skill-card-title">Frameworks & Patterns</div>
+      <div class="skill-tags">
+        <span class="tag amber">Page Object Model</span>
+        <span class="tag amber">Data-Driven</span>
+        <span class="tag amber">BDD</span>
+        <span class="tag amber">Maven</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <div class="skill-card-title">CI/CD & DevOps</div>
+      <div class="skill-tags">
+        <span class="tag blue">Jenkins</span>
+        <span class="tag blue">GitHub Actions</span>
+        <span class="tag blue">Git</span>
+        <span class="tag blue">Docker</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🗄️</div>
+      <div class="skill-card-title">Database & Systems</div>
+      <div class="skill-tags">
+        <span class="tag teal">MySQL</span>
+        <span class="tag teal">Linux/Unix</span>
+        <span class="tag teal">Log Analysis</span>
+        <span class="tag teal">Virtualisation</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📋</div>
+      <div class="skill-card-title">Testing Types</div>
+      <div class="skill-tags">
+        <span class="tag">Functional</span>
+        <span class="tag">Regression</span>
+        <span class="tag">Smoke</span>
+        <span class="tag">Sanity</span>
+        <span class="tag">Performance</span>
+        <span class="tag">UI</span>
+        <span class="tag">API</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <div class="skill-card-title">AI & Emerging Tools</div>
+      <div class="skill-tags">
+        <span class="tag purple">Relevance AI</span>
+        <span class="tag purple">GitHub Copilot</span>
+        <span class="tag purple">Applitools</span>
+        <span class="tag purple">Playwright MCP</span>
+        <span class="tag purple">Testim</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📌</div>
+      <div class="skill-card-title">Project & Agile</div>
+      <div class="skill-tags">
+        <span class="tag amber">JIRA</span>
+        <span class="tag amber">Agile Scrum</span>
+        <span class="tag amber">SDLC</span>
+        <span class="tag amber">STLC</span>
+        <span class="tag amber">TDD</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:var(--gray-50)">
+  <div class="section-label">Where I've worked</div>
+  <div class="section-title">Professional Experience</div>
+  <div class="section-sub">Delivering automation excellence in enterprise-scale Agile environments.</div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot">
+        <svg width="16" height="16" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+      </div>
+      <div class="exp-content">
+        <div class="exp-header">
+          <div class="exp-title">QA Automation Engineer (SDET)</div>
+          <div class="exp-date">Nov 2023 – Present</div>
+        </div>
+        <div class="exp-company">Tech Mahindra · Pune, Hinjewadi (Hybrid)</div>
+        <ul class="exp-bullets">
+          <li>Designed and maintained Python + Selenium WebDriver automation framework using Page Object Model, achieving <strong>80% automation coverage</strong> across UI and API modules.</li>
+          <li>Automated 200+ UI and API test cases using Playwright (JS), Selenium WebDriver, and REST Assured for comprehensive backend and frontend validation.</li>
+          <li>Built REST API test suites validating status codes, headers, payloads, and schema contracts using REST Assured and Postman.</li>
+          <li>Performed MySQL database validations alongside UI assertions to ensure end-to-end data integrity across test scenarios.</li>
+          <li>Integrated test suites into Jenkins CI/CD pipelines — enabling automated nightly regressions with Allure/HTML reporting.</li>
+          <li>Diagnosed and resolved flaky test failures via explicit waits, retry logic, and resilient locator strategies, improving stability by 40%.</li>
+          <li>Collaborated with developers, PMs, and DevOps teams in Agile Scrum sprints for end-to-end quality assurance.</li>
+          <li>Built the AutoQA Agent on Relevance AI — an AI-powered testing assistant that autonomously generates test strategies and BDD templates.</li>
+        </ul>
+        <div class="exp-metrics">
+          <span class="metric-pill">200+ Cases Automated</span>
+          <span class="metric-pill">35% Defects Reduced</span>
+          <span class="metric-pill">80% Coverage Achieved</span>
+          <span class="metric-pill">40% Stability Improved</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've built</div>
+  <div class="section-title">Projects & AI Initiatives</div>
+  <div class="section-sub">Hands-on automation frameworks, API suites, and AI-powered testing tools.</div>
+
+  <!-- AI HIGHLIGHT -->
+  <div class="ai-highlight">
+    <h3>🤖 AutoQA Agent — AI-Powered Testing Assistant</h3>
+    <p>Built a fully functional AI testing agent on the <strong>Relevance AI no-code platform</strong> — architected with Input → Knowledge Base → Agent Brain → Output → Integration layers. The agent autonomously generates test case outlines, BDD templates, flaky test fix patterns, CI/CD configurations, and testing framework syntax suggestions. This initiative reduced manual test strategy research time and demonstrated how AI can augment traditional QA workflows.</p>
+    <div class="ai-highlight-tags">
+      <span class="ai-tag">Relevance AI</span>
+      <span class="ai-tag">Agentic Architecture</span>
+      <span class="ai-tag">BDD Templates</span>
+      <span class="ai-tag">Prompt Engineering</span>
+      <span class="ai-tag">Knowledge Base Design</span>
+      <span class="ai-tag">CI/CD Config Generation</span>
+    </div>
+  </div>
+
+  <br/>
+  <div class="projects-grid">
+
+    <div class="project-card featured">
+      <div class="project-top">
+        <div class="project-icon" style="background:#eff6ff;">🐍</div>
+        <span class="project-badge badge-auto">Automation</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Python + Selenium Framework</div>
+        <div class="project-desc">Scalable test automation framework built with Python and Selenium WebDriver following Page Object Model. Features cross-browser support, data-driven execution, screenshot-on-failure, and Jenkins CI integration with Allure reporting.</div>
+        <div class="project-tech">
+          <span class="tag blue">Python</span>
+          <span class="tag blue">Selenium</span>
+          <span class="tag teal">pytest</span>
+          <span class="tag amber">POM</span>
+          <span class="tag">Jenkins</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-icon" style="background:#f0fdf4;">🎭</div>
+        <span class="project-badge badge-auto">Automation</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Playwright E2E Framework</div>
+        <div class="project-desc">End-to-end automation suite using Playwright (JavaScript/TypeScript) covering multi-browser, API, and UI scenarios. Implements parallel test execution, CI/CD support, failure screenshots, and trace capture.</div>
+        <div class="project-tech">
+          <span class="tag blue">Playwright</span>
+          <span class="tag blue">JavaScript</span>
+          <span class="tag blue">TypeScript</span>
+          <span class="tag amber">POM</span>
+          <span class="tag">GitHub Actions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-icon" style="background:#f0fdfa;">🔌</div>
+        <span class="project-badge badge-api">API</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">REST API Test Suite</div>
+        <div class="project-desc">Comprehensive REST API automation covering status codes, response payloads, headers, and schema contract validation using REST Assured and Postman. Integrated with Jenkins pipeline with threshold-based failure alerts.</div>
+        <div class="project-tech">
+          <span class="tag purple">REST Assured</span>
+          <span class="tag purple">Postman</span>
+          <span class="tag blue">Java</span>
+          <span class="tag teal">JSON Validation</span>
+          <span class="tag">Jenkins</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-icon" style="background:#fdf4ff;">🛒</div>
+        <span class="project-badge badge-auto">Automation</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Shopify Store Automation</div>
+        <div class="project-desc">Real-world take-home QA assignment — automated Shopify storefront using Python + Selenium with Page Object Model, pytest, and GitHub submission. Covered checkout flows, product search, and cart validation.</div>
+        <div class="project-tech">
+          <span class="tag blue">Python</span>
+          <span class="tag blue">Selenium</span>
+          <span class="tag teal">pytest</span>
+          <span class="tag amber">POM</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-icon" style="background:#eff6ff;">📊</div>
+        <span class="project-badge badge-fw">Framework</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Selenium Java Learning Platform</div>
+        <div class="project-desc">Designed a 12-module interactive Selenium with Java learning roadmap as a React-based platform targeting manual-to-automation engineer transitions. Covers fundamentals through CI/CD integration.</div>
+        <div class="project-tech">
+          <span class="tag blue">Java</span>
+          <span class="tag blue">Selenium</span>
+          <span class="tag teal">TestNG</span>
+          <span class="tag amber">Maven</span>
+          <span class="tag purple">React</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-icon" style="background:#fdf4ff;">🧠</div>
+        <span class="project-badge badge-ai">AI / LLM</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">AI QA Learning Roadmap</div>
+        <div class="project-desc">Curated comprehensive AI-powered QA study notes covering prompt engineering, LLM testing, hallucination detection, RAG pipeline validation, and a 10-year QA skill-stack progression framework.</div>
+        <div class="project-tech">
+          <span class="tag purple">LLM Testing</span>
+          <span class="tag purple">Prompt Engineering</span>
+          <span class="tag purple">RAG Validation</span>
+          <span class="tag blue">Applitools</span>
+          <span class="tag blue">Testim</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--gray-50)">
+  <div class="section-label">Academic background</div>
+  <div class="section-title">Education</div>
+  <div class="section-sub">Engineering foundation that powers a career in quality automation.</div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-title">Bachelor of Engineering – Computer Engineering</div>
+      <div class="edu-sub">Sant Gadge Baba Amravati University · Amravati, Maharashtra</div>
+      <div class="edu-date">2019 – 2023</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's talk</div>
+  <div class="section-title">Get in Touch</div>
+  <div class="section-sub">Open to QA Automation, SDET, and AI-QA Engineer roles in Pune and remote-friendly positions.</div>
+  <div class="contact-grid">
+    <a href="mailto:prathameshkalyankar07@gmail.com" style="text-decoration:none">
+      <div class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-val">prathameshkalyankar07<br/>@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+919604341968" style="text-decoration:none">
+      <div class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-val">+91-9604341968</div>
+      </div>
+    </a>
+    <a href="https://linkedin.com/in/prathamesh-kalyankar" target="_blank" style="text-decoration:none">
+      <div class="contact-card">
+        <div class="contact-card-icon">💼</div>
+        <div class="contact-card-label">LinkedIn</div>
+        <div class="contact-card-val">prathamesh-kalyankar</div>
+      </div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <div class="contact-card-label">Location</div>
+      <div class="contact-card-val">Pune, Maharashtra<br/>India</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built for recruiters &nbsp;·&nbsp; <span>Prathamesh Sureshrao Kalyankar</span> &nbsp;·&nbsp; QA Automation Engineer &amp; SDET
+</footer>
+
+</body>
+</html>
